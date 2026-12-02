@@ -4,7 +4,8 @@
   "version": "2.13.1",
   "scripts": {
     "remotion:studio": "remotion studio remotion/index.ts",
-    "remotion:smoke": "uv run --no-sync pytest tests/integration/test_remotion.py -q"
+    "remotion:smoke": "uv run --no-sync pytest tests/integration/test_remotion.py -q",
+    "test": "vitest run"
   },
   "dependencies": {
     "@remotion/animated-emoji": "4.0.538",
@@ -22,7 +23,8 @@
   "devDependencies": {
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "vitest": "^2.1.9"
   },
   "allowScripts": {
     "esbuild@0.28.1": true
