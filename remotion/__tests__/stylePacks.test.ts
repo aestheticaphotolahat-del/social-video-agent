@@ -1,5 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {
+  STYLE_PACKS,
   entranceTransform,
   stylePack,
   textTransform,
@@ -97,5 +98,24 @@ describe('entranceTransform new members', () => {
   it('honours entranceAxis x on rise', () => {
     const pack = withOverrides({entrance: 'rise', entranceAxis: 'x'});
     expect(entranceTransform(pack, 0)).toMatch(/^translateX\(/);
+  });
+});
+
+describe('registry wiring', () => {
+  it('resolves editorial from the JSON registry, not the fallback', () => {
+    // PROOF OF WIRING: the JSON is now the source. Mutating the exported map
+    // must change what stylePack returns.
+    const original = STYLE_PACKS.editorial;
+    try {
+      STYLE_PACKS.editorial = {...original, radius: 999};
+      expect(stylePack('editorial').radius).toBe(999);
+    } finally {
+      STYLE_PACKS.editorial = original;
+    }
+    expect(stylePack('editorial').radius).toBe(18);
+  });
+
+  it('still falls back to editorial for an unknown name', () => {
+    expect(stylePack('not-a-pack').radius).toBe(18);
   });
 });

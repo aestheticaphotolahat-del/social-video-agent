@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "packs": {
+    "editorial": {
+      "radius": 18,
+      "card": "rgba(10, 11, 14, 0.82)",
+      "border": "left",
+      "weight": 800,
+      "entrance": "rise",
+      "uppercase": false,
+      "letterSpacing": 0
+    },
+    "bold-social": {
+      "radius": 30,
+      "card": "accent",
+      "border": "none",
+      "weight": 900,
+      "entrance": "pop",
+      "uppercase": true,
+      "letterSpacing": 1
+    },
+    "tech-minimal": {
+      "radius": 6,
+      "card": "rgba(8, 10, 14, 0.9)",
+      "border": "top",
+      "weight": 600,
+      "entrance": "slide",
+      "uppercase": false,
+      "letterSpacing": 0.5,
+      "entranceAxis": "x"
+    }
+  }
+}

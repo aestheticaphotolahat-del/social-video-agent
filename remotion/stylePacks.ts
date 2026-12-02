@@ -1,3 +1,6 @@
+import {loadRegistry} from './stylePackLoader';
+import registryJson from './style-packs.json';
+
 /**
  * Visual families for the motion layer. Every pack takes the brand's accent,
  * text colour, background and font from the contract; the pack decides shape,
@@ -91,7 +94,7 @@ export const LEGACY_DEFAULTS: Omit<
  * The annotation is relaxed to `Partial<StylePack>` so the frozen literals do
  * not have to restate the 22 inherited fields.
  */
-export const STYLE_PACKS: Record<string, Partial<StylePack>> = {
+const LEGACY_PACKS: Record<string, Partial<StylePack>> = {
   editorial: {
     radius: 18,
     card: 'rgba(10, 11, 14, 0.82)',
@@ -122,12 +125,23 @@ export const STYLE_PACKS: Record<string, Partial<StylePack>> = {
   },
 };
 
+const LOADED: Record<string, Partial<StylePack>> = (() => {
+  try {
+    return loadRegistry(registryJson);
+  } catch (error) {
+    console.warn(`[style-packs] registry unavailable, using built-in packs: ${String(error)}`);
+    return LEGACY_PACKS;
+  }
+})();
+
+export const STYLE_PACKS: Record<string, Partial<StylePack>> = LOADED;
+
 export const withDefaults = (pack: Partial<StylePack>): StylePack =>
   ({...LEGACY_DEFAULTS, ...pack}) as StylePack;
 
 export const stylePack = (name: string | undefined): StylePack => {
   const key = name === 'editorial_clean' || !name ? 'editorial' : name;
-  return withDefaults(STYLE_PACKS[key] ?? STYLE_PACKS.editorial);
+  return withDefaults(STYLE_PACKS[key] ?? STYLE_PACKS.editorial ?? LEGACY_PACKS.editorial);
 };
 
 type EntranceFn = (pack: StylePack, progress: number) => string;
